@@ -18,10 +18,12 @@ export default function Suggestions<T extends { id: number }>({
   onSuggestionClick,
   isError,
   searchedText,
-  isOpen
+  isOpen,
+  onCancel
 }: SuggestionsProps<T>) {
   const isNoData = !data || data.length === 0;
   const [activeIndex, setActiveIndex] = useState(-1);
+
   useEffect(() => {
     const handleGlobalKeyDown = (event) => {
       const code = event.keyCode;
@@ -45,6 +47,7 @@ export default function Suggestions<T extends { id: number }>({
             if (prev === 0) return 0;
             return prev - 1;
           });
+          break;
         case 27:
           onCancel();
           break;

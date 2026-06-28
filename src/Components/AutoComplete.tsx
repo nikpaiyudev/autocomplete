@@ -10,14 +10,12 @@ type AutoCompleteProps<T> = {
   dataKey: string;
   placeholder: string;
   onSuggestionSelect?: (value: string) => void;
-
 };
 
 export default function AutoComplete<T extends AutoCompleteId>({
   fetchRecords,
   dataKey,
   placeholder,
-  onSuggestionSelect,
 }: AutoCompleteProps<T>) {
   let controller: AbortController;
   const [suggestions, setSuggestions] = useState<T[]>([]);
@@ -25,8 +23,7 @@ export default function AutoComplete<T extends AutoCompleteId>({
   const [searchedText, setSearchedText] = useState('');
   const [isLoading, setLoading] = useState(false);
   const [isError, setError] = useState(false);
-  const [isOpen,setIsOpen] = useState(false);
-
+  const [isOpen, setIsOpen] = useState(false);
   const cache = new Map<string, T[]>();
 
   const handleInputChange = useCallback(async (text: string) => {
@@ -62,9 +59,9 @@ export default function AutoComplete<T extends AutoCompleteId>({
   const handleSuggestionClick = useCallback(
     (text: string) => {
       setSelectedSuggestion(text);
-      onSuggestionSelect(text);
+      setIsOpen(false);
     },
-    [setSelectedSuggestion]
+    [setSelectedSuggestion, setIsOpen]
   );
 
   const handleInputClear = useCallback(() => {
@@ -80,6 +77,8 @@ export default function AutoComplete<T extends AutoCompleteId>({
   }, []);
 
 
+
+
   return (
     <div className="autocomplete-wrapper">
       <span>Autocomplete Example</span>
@@ -93,6 +92,7 @@ export default function AutoComplete<T extends AutoCompleteId>({
           isError={isError}
           isLoading={isLoading}
           onFocus={() => setIsOpen(true)}
+          onBlur={() => setIsOpen(false)}
         />
         <Suggestions
           data={suggestions}

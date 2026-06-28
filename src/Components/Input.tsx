@@ -1,6 +1,7 @@
 import {
   useCallback,
   useEffect,
+  useRef,
   useState,
   type BaseSyntheticEvent,
 } from 'react';
@@ -16,6 +17,7 @@ type InputProps = {
   onChange: (value: string) => void;
   onClear: () => void;
   onFocus: () => void;
+  onBlur: () => void;
 };
 
 export default function Input({
@@ -26,10 +28,12 @@ export default function Input({
   onClear,
   isLoading,
   isError,
+  onFocus,
+  onBlur
 }: InputProps) {
   const [inputValue, setInputValue] = useState(value);
   const isClearBtn = Boolean(inputValue);
-
+  const inputRef = useRef<HTMLInputElement>(null);
   const handleChange = useCallback(
     (event: BaseSyntheticEvent) => {
       const text = event.target.value.trim();
@@ -47,26 +51,33 @@ export default function Input({
   }, [onClear, setInputValue]);
 
   const handleFocus = () => {
-    console.log('ss')
     onFocus();
+  }
+
+  const handleBlur = () => {
+    onBlur();
   }
 
   /*
     Setting the Value when user selects an suggestion
   */
   useEffect(() => {
+    if (!inputRef.current) return;
+    inputRef.current.blur();
     setInputValue(value);
   }, [value]);
 
   return (
     <div className="autocomplete-input">
       <input
+        ref={inputRef}
         value={inputValue}
         type="text"
         aria-labels={placeholder}
         placeholder={placeholder}
         onChange={handleChange}
         onFocus={handleFocus}
+        onBlur={handleBlur}
         role={'combobox'}
       />
       <div style={{ display: 'flex', gap: '5px' }}>
