@@ -53,7 +53,7 @@ const Suggestion = memo(function Suggestion(props: SuggestionProp) {
   return (
     <div
       ref={suggestionRef}
-      role="button"
+      role="option"
       onMouseEnter={handleMouseEnter}
       className={`autocomplete-suggestion ${active ? 'suggestion-active' : ''}`}
       onMouseDown={handleSuggestionClick}

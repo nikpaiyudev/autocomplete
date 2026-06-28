@@ -96,7 +96,7 @@ input {
   color: #000;
 }
 
-.autocomplete-input:focus-within + .autocomplete-suggestions {
+.active{
   display: block;
 }
 

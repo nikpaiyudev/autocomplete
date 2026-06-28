@@ -9,12 +9,13 @@ import { ClipLoader } from 'react-spinners';
 
 type InputProps = {
   placeholder: string;
-  onChange: (value: string) => void;
   minInputLen: number;
   value: string;
-  onClear: () => void;
   isLoading: boolean;
   isError: boolean;
+  onChange: (value: string) => void;
+  onClear: () => void;
+  onFocus: () => void;
 };
 
 export default function Input({
@@ -45,6 +46,11 @@ export default function Input({
     onClear();
   }, [onClear, setInputValue]);
 
+  const handleFocus = () => {
+    console.log('ss')
+    onFocus();
+  }
+
   /*
     Setting the Value when user selects an suggestion
   */
@@ -57,8 +63,11 @@ export default function Input({
       <input
         value={inputValue}
         type="text"
+        aria-labels={placeholder}
         placeholder={placeholder}
         onChange={handleChange}
+        onFocus={handleFocus}
+        role={'combobox'}
       />
       <div style={{ display: 'flex', gap: '5px' }}>
         {isLoading ? (

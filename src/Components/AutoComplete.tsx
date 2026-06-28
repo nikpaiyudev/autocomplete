@@ -10,6 +10,7 @@ type AutoCompleteProps<T> = {
   dataKey: string;
   placeholder: string;
   onSuggestionSelect?: (value: string) => void;
+
 };
 
 export default function AutoComplete<T extends AutoCompleteId>({
@@ -24,6 +25,8 @@ export default function AutoComplete<T extends AutoCompleteId>({
   const [searchedText, setSearchedText] = useState('');
   const [isLoading, setLoading] = useState(false);
   const [isError, setError] = useState(false);
+  const [isOpen,setIsOpen] = useState(false);
+
   const cache = new Map<string, T[]>();
 
   const handleInputChange = useCallback(async (text: string) => {
@@ -76,6 +79,7 @@ export default function AutoComplete<T extends AutoCompleteId>({
     handleInputChange('');
   }, []);
 
+
   return (
     <div className="autocomplete-wrapper">
       <span>Autocomplete Example</span>
@@ -88,6 +92,7 @@ export default function AutoComplete<T extends AutoCompleteId>({
           minInputLen={3}
           isError={isError}
           isLoading={isLoading}
+          onFocus={() => setIsOpen(true)}
         />
         <Suggestions
           data={suggestions}
@@ -95,6 +100,8 @@ export default function AutoComplete<T extends AutoCompleteId>({
           isError={isError}
           searchedText={searchedText}
           onSuggestionClick={handleSuggestionClick}
+          isOpen={isOpen}
+          onCancel={() => setIsOpen(false)}
         />
       </div>
     </div>

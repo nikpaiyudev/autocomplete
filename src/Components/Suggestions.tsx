@@ -8,6 +8,8 @@ type SuggestionsProps<T> = {
   isError: boolean;
   onSuggestionClick: (title: string) => void;
   searchedText: string;
+  isOpen: boolean;
+  onCancel: () => void;
 };
 
 export default function Suggestions<T extends { id: number }>({
@@ -16,10 +18,10 @@ export default function Suggestions<T extends { id: number }>({
   onSuggestionClick,
   isError,
   searchedText,
+  isOpen
 }: SuggestionsProps<T>) {
   const isNoData = !data || data.length === 0;
   const [activeIndex, setActiveIndex] = useState(-1);
-
   useEffect(() => {
     const handleGlobalKeyDown = (event) => {
       const code = event.keyCode;
@@ -43,6 +45,8 @@ export default function Suggestions<T extends { id: number }>({
             if (prev === 0) return 0;
             return prev - 1;
           });
+        case 27:
+          onCancel();
           break;
         default:
           setActiveIndex(0);
@@ -62,7 +66,7 @@ export default function Suggestions<T extends { id: number }>({
   );
 
   return (
-    <div className="autocomplete-suggestions ">
+    <div className={`autocomplete-suggestions ${isOpen ? 'active' : ''}`} role="listbox">
       {isError ? (
         <div className="error alert">
           <AlertTriangle size={15} />
